@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     PORTFOLIO - Abdlhay Boujoual   (HTML + CSS seulement)
+     index.html = le CONTENU de la page
+     style.css  = l'APPARENCE de la page
+     ============================================================ -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Pour que la page s'adapte aux telephones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abdlhay Boujoual – Portfolio</title>
+  <!-- On relie le fichier de style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+<div class="page"> <!-- .page = boite centree qui limite la largeur -->
+
+  <!-- ========== 1. MENU ========== -->
+  <header class="menu">
+    <strong>Abdlhay Boujoual</strong>
+    <nav>
+      <!-- href="#id" : le clic fait aller a l'element qui a cet id -->
+      <a href="#apropos">À propos</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========== 2. EN-TETE ========== -->
+    <section class="accueil">
+      <h1>Génie biomédical,<br>code et capteurs.</h1>
+      <p>Je suis diplômé en génie biomédical (UM6SS) et titulaire d’un BTS en développement des systèmes informatiques. Je relie le monde médical et le développement logiciel.</p>
+
+      <!-- Les 3 boutons sont de simples liens <a> mis en forme avec la classe "bouton" -->
+      <a class="bouton plein" href="#projets">Voir mes projets</a>
+      <a class="bouton" href="#contact">Me contacter</a>
+      <!-- "download" : le navigateur telecharge le fichier au lieu de l'ouvrir -->
+      <a class="bouton" href="CV_Abdlhay_Boujoual.pdf" download>Télécharger mon CV</a>
+
+      <!-- Trace ECG : un dessin SVG (une ligne brisee) -->
+      <svg class="ecg" viewBox="0 0 960 90" preserveAspectRatio="none">
+        <path d="M0 50 H170 L190 50 L205 34 L220 50 H300 L318 56 L338 6 L360 84 L378 50 H460 L478 42 L500 50 H640 L658 56 L678 6 L700 84 L718 50 H800 L818 34 L836 50 H960"/>
+      </svg>
+    </section>
+
+    <!-- ========== 3. A PROPOS ========== -->
+    <!-- id="apropos" : c'est la destination du lien du menu -->
+    <section id="apropos" class="bloc">
+      <h2>À propos</h2>
+      <div class="contenu">
+        <p>Mon parcours mélange deux domaines : l’informatique (web, bases de données, Python, Java, C) et les technologies médicales (IRM, échographie, maintenance des équipements).</p>
+        <p>Je cherche une opportunité où je pourrai mettre ces deux compétences en pratique et continuer à apprendre sur le terrain.</p>
+      </div>
+    </section>
+
+    <!-- ========== 4. PARCOURS ========== -->
+    <section id="parcours" class="bloc">
+      <h2>Parcours</h2>
+      <!-- ol = liste ordonnee (une suite dans le temps) ; li = un element de la liste -->
+      <ol class="contenu parcours">
+        <li>
+          <h3>Diplôme d’ingénieur en génie biomédical</h3>
+          <p>Université Mohammed VI des Sciences et de la Santé (UM6SS)</p>
+          <p class="date">Diplôme obtenu</p>
+        </li>
+        <li>
+          <h3>BTS – Développement des Systèmes Informatiques</h3>
+          <p>Lycée Lalla Khadija, Dakhla</p>
+          <p class="date">2023 – 2025</p>
+        </li>
+        <li>
+          <h3>Baccalauréat Sciences Physiques</h3>
+          <p>Lycée Imam Malik, Dakhla</p>
+          <p class="date">2023</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ========== 5. COMPETENCES ========== -->
+    <section id="competences" class="bloc">
+      <h2>Compétences</h2>
+      <!-- ul = liste a puces ; chaque ligne : un domaine en gras puis ses outils -->
+      <ul class="contenu competences">
+        <li><strong>Informatique :</strong> HTML, CSS, JavaScript, PHP, SQL, MySQL, Python, Java, C</li>
+        <li><strong>Outils :</strong> MATLAB/Simulink, Arduino, Proteus, Git, GitHub, VS Code</li>
+        <li><strong>Biomédical :</strong> équipements médicaux, IRM, échographie, notions de maintenance préventive et corrective</li>
+        <li><strong>Systèmes :</strong> Windows, Linux</li>
+      </ul>
+    </section>
+
+    <!-- ========== 6. PROJETS ========== -->
+    <section id="projets" class="bloc">
+      <h2>Projets et expériences</h2>
+      <div class="contenu">
+
+        <!-- article = un projet (un bloc independant) -->
+        <article class="projet">
+          <h3>Gestion de stock</h3>
+          <p class="date">Projet scolaire</p>
+          <ul>
+            <li>Application web développée avec PHP et MySQL.</li>
+            <li>Interface en HTML, CSS et JavaScript.</li>
+            <li>Gestion des utilisateurs et des rôles.</li>
+          </ul>
+        </article>
+
+        <article class="projet">
+          <h3>Pompe à perfusion</h3>
+          <p class="date">Projet biomédical</p>
+          <p>Modélisation et étude de la régulation du débit sous MATLAB/Simulink.</p>
+        </article>
+
+        <article class="projet">
+          <h3>Stage d’observation – DRSPS</h3>
+          <p class="date">Dakhla-Oued Eddahab</p>
+          <p>Découverte des services de santé et observation des équipements médicaux, notamment en ophtalmologie.</p>
+        </article>
+
+        <article class="projet">
+          <h3>Visite technique – CHU de Dakhla</h3>
+          <p class="date">16/12/2026</p>
+          <p>Découverte de l’IRM et de l’échographie, avec une présentation de leur fonctionnement par les techniciens.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========== 7. CONTACT ========== -->
+    <section id="contact" class="bloc">
+      <h2>Contact</h2>
+      <div class="contenu">
+        <p>Une offre de stage, d’emploi ou un projet ? Écrivez-moi.</p>
+        <!-- mailto: ouvre l'application mail ; tel: lance un appel -->
+        <p><a class="email" href="mailto:abdlhayboujoual01@gmail.com">abdlhayboujoual01@gmail.com</a></p>
+        <p><a href="tel:+212763852383">+212 763 852 383</a><br>Dakhla – Hay El Hassani, Rue 35</p>
+        <a class="bouton plein" href="CV_Abdlhay_Boujoual.pdf" download>Télécharger mon CV</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== 8. PIED DE PAGE ========== -->
+  <footer>© 2026 Abdlhay Boujoual</footer>
+</div>
+
+<!-- Fleche "retour en haut" : un simple lien vers id="top" (le body) -->
+<a class="fleche" href="#top" title="Retour en haut">↑</a>
+
+</body>
+</html>

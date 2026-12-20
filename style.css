@@ -1,0 +1,176 @@
+/* ============================================================
+   style.css - Apparence du portfolio
+   Plan :
+   1. Couleurs (variables)
+   2. Base
+   3. Menu
+   4. En-tete (accueil) et boutons
+   5. Blocs (titre a gauche, contenu a droite)
+   6. Parcours
+   7. Competences
+   8. Projets
+   9. Contact et pied de page
+   10. Fleche
+   11. Telephone (responsive)
+   ============================================================ */
+
+
+/* ---------- 1. COULEURS ----------
+   Une variable se declare avec -- et s'utilise avec var(--nom).
+   Une seule couleur principale : --turquoise.
+   Pour changer la couleur du site, on change cette ligne. */
+:root {
+  --turquoise: #0b7a75;  /* LA couleur du site */
+  --fond: #f5fafa;       /* fond de la page (turquoise tres clair) */
+  --texte: #0f2321;      /* texte principal (turquoise tres fonce) */
+  --gris: #4a6563;       /* texte secondaire */
+  --trait: #c5dad8;      /* lignes fines */
+}
+
+
+/* ---------- 2. BASE ---------- */
+* { box-sizing: border-box; }   /* la largeur inclut le padding et la bordure */
+
+html { scroll-behavior: smooth; }  /* defilement doux quand on clique sur un lien du menu */
+
+body {
+  margin: 0;                      /* enleve la marge par defaut du navigateur */
+  background: var(--fond);
+  color: var(--texte);
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;               /* espace entre les lignes */
+}
+
+a { color: var(--turquoise); }
+
+/* La page : largeur max 960px, centree grace a margin: 0 auto */
+.page { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+p { margin: 0 0 12px; }
+
+
+/* ---------- 3. MENU ---------- */
+.menu {
+  display: flex;                     /* met les elements cote a cote */
+  justify-content: space-between;    /* nom a gauche, liens a droite */
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--trait);
+}
+.menu nav a {
+  margin-left: 20px;
+  color: var(--gris);
+  text-decoration: none;             /* enleve le soulignement */
+}
+.menu nav a:hover { color: var(--turquoise); }   /* :hover = quand la souris passe dessus */
+
+
+/* ---------- 4. EN-TETE ET BOUTONS ---------- */
+.accueil { padding: 80px 0 40px; }
+
+.accueil h1 {
+  font-size: 64px;
+  line-height: 1.05;
+  margin: 0 0 20px;
+}
+.accueil p { font-size: 20px; color: var(--gris); max-width: 560px; margin-bottom: 28px; }
+
+/* Bouton = un lien avec une bordure et des coins arrondis */
+.bouton {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 0 8px 8px 0;
+  border: 2px solid var(--turquoise);
+  border-radius: 6px;               /* coins arrondis */
+  color: var(--turquoise);
+  text-decoration: none;
+}
+.bouton.plein { background: var(--turquoise); color: white; }  /* bouton rempli */
+
+/* Trace ECG */
+.ecg { display: block; width: 100%; height: 90px; margin-top: 40px; }
+.ecg path { fill: none; stroke: var(--turquoise); stroke-width: 3; }
+
+
+/* ---------- 5. BLOCS ----------
+   grid = tableau invisible. "180px 1fr" = 2 colonnes :
+   la 1ere fait 180px (le titre), la 2eme prend le reste (le contenu). */
+.bloc {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px 40px;                    /* espace entre lignes et colonnes */
+  padding: 48px 0;
+  border-top: 1px solid var(--trait);
+}
+.bloc h2 { margin: 0; font-size: 24px; }
+.contenu p { max-width: 640px; }
+
+
+/* ---------- 6. PARCOURS ---------- */
+.parcours { list-style: none; margin: 0; padding: 0; }   /* enleve les numeros */
+.parcours li {
+  margin-bottom: 24px;
+  padding-left: 20px;
+  border-left: 3px solid var(--turquoise);   /* trait vertical a gauche */
+}
+.parcours h3 { margin: 0 0 4px; font-size: 18px; }
+.parcours p { margin: 0; color: var(--gris); }
+.date { color: var(--turquoise) !important; font-weight: bold; }   /* dates en turquoise */
+
+
+/* ---------- 7. COMPETENCES ---------- */
+.competences { margin: 0; padding-left: 20px; }
+.competences li { margin-bottom: 10px; color: var(--gris); }
+.competences strong { color: var(--texte); }
+
+
+/* ---------- 8. PROJETS ---------- */
+.projet {
+  margin-bottom: 28px;
+  padding-left: 20px;
+  border-left: 4px solid var(--turquoise);
+}
+.projet h3 { margin: 0 0 4px; font-size: 19px; }
+.projet p, .projet ul { margin: 0; color: var(--gris); }
+.projet ul { padding-left: 18px; }
+
+
+/* ---------- 9. CONTACT ET PIED DE PAGE ---------- */
+.email { font-size: 26px; font-weight: bold; word-break: break-all; }
+
+footer {
+  padding: 30px 0;
+  border-top: 1px solid var(--trait);
+  color: var(--gris);
+  font-size: 14px;
+}
+
+
+/* ---------- 10. FLECHE "RETOUR EN HAUT" ----------
+   position: fixed = reste toujours au meme endroit de l'ecran. */
+.fleche {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 48px;
+  height: 48px;
+  line-height: 48px;                /* centre la fleche verticalement */
+  text-align: center;
+  font-size: 26px;
+  border-radius: 50%;               /* cercle */
+  background: var(--turquoise);
+  color: white;
+  text-decoration: none;
+}
+
+
+/* ---------- 11. TELEPHONE ----------
+   @media : ces regles s'appliquent seulement si l'ecran
+   fait 700px de large ou moins. */
+@media (max-width: 700px) {
+  .accueil h1 { font-size: 40px; }
+  .bloc { grid-template-columns: 1fr; }   /* 1 seule colonne : titre au-dessus du contenu */
+  .menu nav a { margin: 8px 16px 0 0; }
+}
